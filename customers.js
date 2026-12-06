@@ -1,6 +1,7 @@
 import "./i18n.js";
+import { requireSubscription } from "./billing.js";
 
-import { auth, db } from "./firebase.js";
+import { auth, db, addDoc, updateDoc, deleteDoc } from "./firebase.js";
 
 import {
   onAuthStateChanged
@@ -8,10 +9,7 @@ import {
 
 import {
   collection,
-  addDoc,
   doc,
-  updateDoc,
-  deleteDoc,
   query,
   orderBy,
   onSnapshot,
@@ -54,13 +52,17 @@ function showMessage(message, color = "#10b981") {
 }
 
 // AUTHENTICATION
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "auth.html";
     return;
   }
 
   currentUser = user;
+
+  // Premium feature
+  if (!(await requireSubscription(user.uid, "Customers"))) return;
+
   loadCustomers(user.uid);
 });
 

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>Customers | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+
+    <a href="dashboard.html" class="brand">
+      🏪 SariSari <span class="gold">OS</span>
+    </a>
+
+    <button class="menu-btn" onclick="location.href='dashboard.html'">
+      Dashboard
+    </button>
+
+  </header>
+
+  <main class="products-main">
+
+    <h1 class="products-title">
+      Customers <span>Management</span>
+    </h1>
+
+    <p style="color:var(--muted);">
+      Manage your store customers and their information.
+    </p>
+
+    <section class="inventory-summary">
+
+      <div class="service-card">
+        <p>Total Customers</p>
+        <h2 id="totalCustomers">0</h2>
+      </div>
+
+    </section>
+
+    <section class="product-form-section">
+
+      <h2 id="customerFormTitle">➕ Add New Customer</h2>
+
+      <form id="customerForm" class="product-form">
+
+        <div class="product-field">
+          <label for="customerName">Customer Full Name</label>
+
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Enter customer name"
+            required
+          >
+        </div>
+
+        <div class="product-field">
+          <label for="customerPhone">Phone Number</label>
+
+          <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Enter phone number"
+            required
+          >
+        </div>
+
+        <div class="product-field">
+          <label for="customerAddress">Address (Optional)</label>
+
+          <input
+            type="text"
+            id="customerAddress"
+            placeholder="Enter customer address"
+          >
+        </div>
+
+        <button type="submit" id="customerSubmitBtn">
+          Save Customer
+        </button>
+
+        <button
+          type="button"
+          id="cancelEditBtn"
+          style="display:none;background:#64748b;color:white;"
+        >
+          Cancel Edit
+        </button>
+
+      </form>
+
+      <p id="customerMessage"></p>
+
+    </section>
+
+    <section class="my-products-section">
+
+      <h2>👥 My Customers</h2>
+
+      <p id="customersLoading" class="empty-products">
+        Loading customers...
+      </p>
+
+      <div id="customersList"></div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="customers.js"></script>
+
+</body>
+</html>

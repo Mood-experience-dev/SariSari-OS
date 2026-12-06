@@ -1,6 +1,7 @@
-import { formatCurrency } from "./currency.js";
+import { requireSubscription } from "./billing.js";
+import { formatCurrency, formatDate } from "./currency.js";
 
-import { auth, db } from "./firebase.js";
+import { auth, db, addDoc, updateDoc, deleteDoc } from "./firebase.js";
 
 import {
   onAuthStateChanged
@@ -8,14 +9,11 @@ import {
 
 import {
   collection,
-  addDoc,
   query,
   orderBy,
   onSnapshot,
   serverTimestamp,
-  doc,
-  updateDoc,
-  deleteDoc
+  doc
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const expenseForm = document.getElementById("expenseForm");
@@ -63,13 +61,17 @@ const localDate = [
 
 expenseDate.value = localDate;
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "auth.html";
     return;
   }
 
   currentUser = user;
+
+  // Premium feature
+  if (!(await requireSubscription(user.uid, "Expenses"))) return;
+
   loadExpenses(user.uid);
 });
 
@@ -192,7 +194,7 @@ function loadExpenses(uid) {
       description.textContent = "📝 " + expense.description;
 
       const dateText = document.createElement("p");
-      dateText.textContent = "📅 " + expense.expenseDate;
+      dateText.textContent = "📅 " + formatDate(expense.expenseDate);
 
       const editButton = document.createElement("button");
       editButton.textContent = "✏️ Edit";

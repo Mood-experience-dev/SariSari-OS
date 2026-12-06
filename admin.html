@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <meta name="robots" content="noindex">
+
+  <title>Admin | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">
+      🏪 SariSari <span class="gold">OS</span>
+    </a>
+
+    <button class="menu-btn" onclick="location.href='dashboard.html'">
+      Dashboard
+    </button>
+  </header>
+
+  <main class="products-main">
+
+    <h1 class="products-title">🛠️ Admin <span>Payments</span></h1>
+
+    <p id="adminMessage" style="color:var(--muted);">Checking access...</p>
+
+    <section id="adminSection" style="display:none;">
+      <h2>Pending requests</h2>
+      <div id="pendingList"></div>
+
+      <h2 style="margin-top:30px;">Recent decisions</h2>
+      <div id="doneList"></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="admin.js"></script>
+
+</body>
+</html>

@@ -14,7 +14,7 @@
         <span class="brand-icon">S</span>
         <span>SariSari <b>OS</b></span>
       </a>
-      <a href="index.html" class="menu-btn" style="text-decoration:none;font-size:15px;">← Home</a>
+      <a href="index.html" class="menu-btn" style="text-decoration:none;font-size:15px;">Home</a>
     </header>
 
     <main class="welcome" style="padding:35px 0;">
@@ -55,23 +55,71 @@
   </div>
 
   <script>
-    const contactForm = document.getElementById("contactForm");
-    const contactStatus = document.getElementById("contactStatus");
+  // Ku canza waɗannan layuka biyu zuwa bayananku
+  const SUPPORT_EMAIL = "lixamdev25@gmail.com";
+  const SUPPORT_WHATSAPP = "+234 8030952004"; // lambobi kawai da lambar ƙasa, misali 2348012345678 (ku bar shi babu komai don ɓoye)
 
-    contactForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("senderName").value.trim();
-      const email = document.getElementById("senderEmail").value.trim();
-      const message = document.getElementById("senderMessage").value.trim();
+  const contactForm = document.getElementById("contactForm");
+  const contactStatus = document.getElementById("contactStatus");
 
-      const subject = encodeURIComponent(`SariSari OS Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-      window.location.href = `mailto:support@sarisarios.app?subject=${subject}&body=${body}`;
+  function openEmailApp(mailto) {
+    // Frame ɗin da aka ɓoye yana hana shafi ya fita idan browser bai iya buɗe imel ba
+    const frame = document.createElement("iframe");
+    frame.style.display = "none";
+    frame.src = mailto;
+    document.body.appendChild(frame);
+    setTimeout(() => frame.remove(), 3000);
+  }
 
-      contactStatus.textContent = "Your message draft is ready. Thank you for contacting SariSari OS!";
-      contactForm.reset();
-    });
-  </script>
+  contactForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("senderName").value.trim();
+    const email = document.getElementById("senderEmail").value.trim();
+    const message = document.getElementById("senderMessage").value.trim();
+
+    const subjectText = `SariSari OS Inquiry from ${name}`;
+    const bodyText = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+
+    const mailto =
+      `mailto:${SUPPORT_EMAIL}` +
+      `?subject=${encodeURIComponent(subjectText)}` +
+      `&body=${encodeURIComponent(bodyText)}`;
+
+    openEmailApp(mailto);
+
+    let copied = false;
+
+    try {
+      await navigator.clipboard.writeText(bodyText);
+      copied = true;
+    } catch (error) {
+      // clipboard not available
+    }
+
+    contactStatus.replaceChildren();
+
+    const info = document.createElement("span");
+    info.textContent =
+      "Your message draft is ready. If your email app did not open, send it to " +
+      SUPPORT_EMAIL + (copied ? " (the message was copied)." : ".");
+    contactStatus.appendChild(info);
+
+    if (SUPPORT_WHATSAPP) {
+      const wa = document.createElement("a");
+      wa.href =
+        "https://wa.me/" + SUPPORT_WHATSAPP +
+        "?text=" + encodeURIComponent(subjectText + "\n\n" + bodyText);
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      wa.textContent = "💬 Send via WhatsApp instead";
+      wa.style.cssText = "display:block;margin-top:10px;color:var(--gold);";
+      contactStatus.appendChild(wa);
+    }
+
+    contactForm.reset();
+  });
+</script>
   <script type="module" src="i18n.js"></script>
 </body>
 </html>

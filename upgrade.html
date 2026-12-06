@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>Premium Plan | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+
+    <a href="dashboard.html" class="brand">
+      🏪 SariSari <span class="gold">OS</span>
+    </a>
+
+    <a href="dashboard.html"
+       class="primary-btn"
+       style="text-decoration:none;">
+      ← Dashboard
+    </a>
+
+  </header>
+
+  <main class="products-main">
+
+    <h1 class="products-title">
+      ⭐ Premium <span>Plan</span>
+    </h1>
+
+    <p style="color:var(--muted);">
+      Unlock receipts, customers and expenses for your shop.
+    </p>
+
+    <section class="inventory-summary">
+
+      <div class="service-card">
+        <p>Your plan</p>
+        <h2 id="planStatus">Loading...</h2>
+      </div>
+
+      <div class="service-card">
+        <p>Valid until</p>
+        <h2 id="planValidUntil">-</h2>
+      </div>
+
+    </section>
+
+    <section class="product-form-section">
+
+      <h2>What you unlock</h2>
+
+      <p>🧾 Print and share receipts</p>
+      <p>👥 Manage customers</p>
+      <p>💸 Record expenses</p>
+
+    </section>
+
+    <section class="product-form-section">
+
+      <h2>Choose a plan</h2>
+
+      <form id="planForm" class="product-form">
+
+        <div class="product-field">
+          <label for="planSelect">Choose a plan</label>
+
+          <select id="planSelect">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+
+        <h2 id="planPrice" style="color:var(--gold);"></h2>
+
+        <button type="button" id="payNowBtn" class="primary-btn">
+          💳 Pay now
+        </button>
+
+        <p id="payMessage" style="margin-top:12px;"></p>
+
+      </form>
+
+      <h3 style="margin-top:20px;">How to pay</h3>
+
+      <p id="payInstructions"
+         style="white-space:pre-line;color:var(--muted);"></p>
+
+      <div id="payExtra"></div>
+
+    </section>
+
+    <section class="product-form-section">
+
+      <p>After paying, send your payment details below so we can activate your plan.</p>
+
+      <form id="requestForm" class="product-form">
+
+        <div class="product-field">
+          <label for="paymentReference">Payment reference / note</label>
+
+          <input
+            type="text"
+            id="paymentReference"
+            placeholder="e.g. transfer name or transaction ID"
+            required
+          >
+        </div>
+
+        <button type="submit" id="requestBtn" class="primary-btn">
+          Send payment request
+        </button>
+
+        <p id="requestMessage" style="margin-top:12px;"></p>
+
+      </form>
+
+    </section>
+
+    <section class="products-list-section">
+
+      <h2>📋 My payment requests</h2>
+
+      <div id="requestsList">
+        <p style="color:var(--muted);">No payment requests yet.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="upgrade.js"></script>
+
+</body>
+</html>

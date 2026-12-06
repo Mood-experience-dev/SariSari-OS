@@ -1,4 +1,11 @@
-const CACHE_NAME = "sarisari-os-v9";
+const CACHE_NAME = "sarisari-os-v12";
+
+// Firebase libraries (loaded from Google) are kept so the app opens offline
+const FIREBASE_FILES = [
+  "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js",
+  "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js",
+  "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js"
+];
 
 const FILES_TO_CACHE = [
   "./",
@@ -23,6 +30,11 @@ const FILES_TO_CACHE = [
   "./currency.js",
   "./i18n.js",
   "./i18n-tl.js",
+  "./billing.js",
+  "./upgrade.html",
+  "./upgrade.js",
+  "./ai.html",
+  "./ai.js",
   "./auth.js",
   "./dashboard.js",
   "./products.js",
@@ -43,7 +55,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       Promise.allSettled(
-        FILES_TO_CACHE.map((file) =>
+        [...FILES_TO_CACHE, ...FIREBASE_FILES].map((file) =>
           cache.add(file).catch((error) => {
             console.warn("Not cached:", file, error);
           })
@@ -76,7 +88,28 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Only handle same-origin files; let Firebase/Google requests pass through
+  // Firebase libraries: use the saved copy first (they are versioned files)
+  if (
+    url.hostname === "www.gstatic.com" &&
+    url.pathname.startsWith("/firebasejs/")
+  ) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((response) => {
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+      )
+    );
+    return;
+  }
+
+  // Other cross-origin requests (Firestore data, Auth) pass through untouched
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

@@ -482,6 +482,73 @@ if (language !== "en") {
   T("Sale voided. Stock restored. Refund: {0}", "An soke sayarwa. An mayar da kaya. Kuɗin da za a mayar: {0}", "Vente annulée. Stock rétabli. Remboursement : {0}");
   T("Void failed: {0}", "Sokewar bai yi nasara ba: {0}", "Échec de l'annulation : {0}");
 
+  // ---------- Premium plan ----------
+  T("🔒 Premium feature", "🔒 Fasali na biya", "🔒 Fonction premium");
+  T("{0} is a premium feature. Subscribe to unlock it.", "{0} fasali ne na biya. Ku yi rajistar biya don buɗe shi.", "{0} est une fonction premium. Abonnez-vous pour la débloquer.");
+  T("⭐ Upgrade now", "⭐ Haɓaka yanzu", "⭐ Passer à Premium");
+  T("← Back to Dashboard", "← Koma Dashboard", "← Retour au tableau de bord");
+  T("Receipts", "Rasit", "Reçus");
+  T("⭐ Your Plan", "⭐ Shirinku", "⭐ Votre abonnement");
+  T("Free plan. Receipts, Customers and Expenses are locked.", "Shirin kyauta. An kulle Rasit, Abokan Ciniki da Kashe-kashe.", "Offre gratuite. Reçus, clients et dépenses sont verrouillés.");
+  T("✅ Premium active until {0}", "✅ Shirin biya yana aiki har {0}", "✅ Premium actif jusqu'au {0}");
+  T("⭐ Upgrade / Renew", "⭐ Haɓaka / Sabunta", "⭐ Passer à Premium / Renouveler");
+  T("Unlock receipts, customers and expenses for your shop.", "Buɗe rasit, abokan ciniki da kashe-kashe na shagonku.", "Débloquez les reçus, les clients et les dépenses de votre boutique.");
+  T("Your plan", "Shirinku", "Votre offre");
+  T("Free", "Kyauta", "Gratuit");
+  T("Premium", "Premium", "Premium");
+  T("Valid until", "Yana aiki har", "Valable jusqu'au");
+  T("What you unlock", "Abin da za ku buɗe", "Ce que vous débloquez");
+  T("🧾 Print and share receipts", "🧾 Buga da raba rasit", "🧾 Imprimer et partager les reçus");
+  T("👥 Manage customers", "👥 Sarrafa abokan ciniki", "👥 Gérer les clients");
+  T("💸 Record expenses", "💸 Rubuta kashe-kashe", "💸 Enregistrer les dépenses");
+  T("Choose a plan", "Zaɓi shiri", "Choisir une offre");
+  T("Monthly", "Wata-wata", "Mensuel");
+  T("Yearly", "Shekara-shekara", "Annuel");
+  T("💳 Pay now", "💳 Biya yanzu", "💳 Payer maintenant");
+  T("How to pay", "Yadda ake biya", "Comment payer");
+  T("After paying, send your payment details below so we can activate your plan.", "Bayan kun biya, ku aiko da bayanin biyan a ƙasa don mu kunna shirinku.", "Après le paiement, envoyez les détails ci-dessous pour que nous activions votre offre.");
+  T("Payment reference / note", "Lambar biya / bayani", "Référence / note de paiement");
+  T("e.g. transfer name or transaction ID", "misali sunan mai aikawa ko lambar ciniki", "ex. nom du virement ou ID de transaction");
+  T("Send payment request", "Aika buƙatar biya", "Envoyer la demande de paiement");
+  T("📋 My payment requests", "📋 Buƙatun biyana", "📋 Mes demandes de paiement");
+  T("No payment requests yet.", "Babu buƙatar biya tukuna.", "Aucune demande de paiement.");
+  T("Pending", "Ana jira", "En attente");
+  T("Approved", "An amince", "Approuvé");
+  T("Rejected", "An ƙi", "Rejeté");
+  T("Request sent. We will activate your plan after confirming your payment.", "An aika buƙatar. Za mu kunna shirinku bayan mun tabbatar da biyan.", "Demande envoyée. Nous activerons votre offre après confirmation du paiement.");
+  T("Please enter your payment reference.", "Don Allah shigar da lambar biyanku.", "Veuillez entrer votre référence de paiement.");
+  T("Use the payment details below to pay.", "Ku yi amfani da bayanin biyan da ke ƙasa don biya.", "Utilisez les informations de paiement ci-dessous pour payer.");
+  T("💬 Send proof on WhatsApp", "💬 Aika shaida ta WhatsApp", "💬 Envoyer la preuve sur WhatsApp");
+  T("Unable to send request: {0}", "Ba a iya aika buƙatar ba: {0}", "Impossible d'envoyer la demande : {0}");
+  T("Plan: {0}", "Shiri: {0}", "Offre : {0}");
+  T("Reference: {0}", "Lambar biya: {0}", "Référence : {0}");
+  T("Loading...", "Ana ɗauko...", "Chargement...");
+  T("Premium Plan", "Shirin Biya", "Offre Premium");
+  Heading("⭐ Premium Plan", "⭐ Shirin <span>Biya</span>", "⭐ Offre <span>Premium</span>");
+
+  // ---------- AI assistant ----------
+  T("🤖 AI Assistant", "🤖 Mataimakin AI", "🤖 Assistant IA");
+  T("Ask business questions and get advice for your shop", "Yi tambayoyin kasuwanci ku sami shawara don shagonku", "Posez des questions et recevez des conseils pour votre boutique");
+  T("Open Assistant →", "Buɗe Mataimaki →", "Ouvrir l'assistant →");
+  T("AI Assistant", "Mataimakin AI", "Assistant IA");
+  T("Ask about your business, sales, stock, debts or how to grow your shop.", "Ku tambaya game da kasuwancinku, sayarwa, kaya, bashi ko yadda za ku bunƙasa shagonku.", "Posez des questions sur votre activité, vos ventes, votre stock, vos dettes ou comment développer votre boutique.");
+  T("Type your question...", "Rubuta tambayarku...", "Écrivez votre question...");
+  T("Send", "Aika", "Envoyer");
+  T("How can I increase my profit?", "Ta yaya zan ƙara ribata?", "Comment augmenter mon bénéfice ?");
+  T("Which products are low on stock?", "Wane kaya ne suka yi kaɗan?", "Quels produits sont presque épuisés ?");
+  T("Who owes me money?", "Wa ke bina bashi?", "Qui me doit de l'argent ?");
+  T("Give me a 7-day plan to grow my sales", "Ba ni shirin kwanaki 7 don ƙara sayarwata", "Donnez-moi un plan de 7 jours pour augmenter mes ventes");
+  T("Premium plan is required.", "Ana buƙatar shirin Premium.", "Une offre Premium est requise.");
+  T("Daily limit reached. Try again tomorrow.", "Kun kai iyakar yau. Ku sake gwadawa gobe.", "Limite quotidienne atteinte. Réessayez demain.");
+  T("The assistant is not available right now.", "Mataimakin ba ya samuwa yanzu.", "L'assistant n'est pas disponible pour le moment.");
+  T("Questions left today: {0}", "Tambayoyin da suka rage yau: {0}", "Questions restantes aujourd'hui : {0}");
+  Heading("🤖 AI Assistant", "🤖 Mataimakin <span>AI</span>", "🤖 Assistant <span>IA</span>");
+
+  // ---------- Offline ----------
+  T("📴 Offline mode - changes will sync when internet returns.", "📴 Babu intanet - za a aika canje-canjen idan intanet ya dawo.", "📴 Mode hors ligne - les modifications seront synchronisées au retour d'internet.");
+  T("This action needs an internet connection.", "Wannan aikin yana buƙatar intanet.", "Cette action nécessite une connexion internet.");
+  T("Sale saved on this device. It will sync when internet returns.", "An adana sayarwar a wannan wayar. Za a aika ta idan intanet ya dawo.", "Vente enregistrée sur cet appareil. Elle sera synchronisée au retour d'internet.");
+
   // ---------- Sales / POS ----------
   T("POINT OF SALE", "WURIN SAYARWA", "POINT DE VENTE");
   T("Record sales, receive payments and manage transactions.", "Rubuta sayarwa, karɓi kuɗi kuma sarrafa hada-hada.", "Enregistrez les ventes, encaissez les paiements et gérez les transactions.");

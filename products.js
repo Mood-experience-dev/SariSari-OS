@@ -1,6 +1,6 @@
 import { formatCurrency } from "./currency.js";
 
-import { auth, db } from "./firebase.js";
+import { auth, db, addDoc, updateDoc, deleteDoc } from "./firebase.js";
 
 import {
   onAuthStateChanged
@@ -8,14 +8,11 @@ import {
 
 import {
   collection,
-  addDoc,
   serverTimestamp,
   query,
   orderBy,
   onSnapshot,
-  doc,
-  updateDoc,
-  deleteDoc
+  doc
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 // HTML Elements

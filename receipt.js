@@ -1,4 +1,5 @@
-import { formatCurrency } from "./currency.js";
+import { requireSubscription } from "./billing.js";
+import { formatCurrency, formatDateTime } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -31,6 +32,9 @@ onAuthStateChanged(auth, async (user) => {
     window.location.href = "auth.html";
     return;
   }
+
+  // Premium feature
+  if (!(await requireSubscription(user.uid, "Receipts"))) return;
 
   if (!saleId) {
     showError("Receipt ID is missing.");
@@ -67,7 +71,7 @@ async function loadReceipt(uid, id) {
     let saleDate = "Date unavailable";
 
     if (sale.createdAt?.toDate) {
-      saleDate = sale.createdAt.toDate().toLocaleString("en-NG");
+      saleDate = formatDateTime(sale.createdAt.toDate());
     }
 
     // RECEIPT DETAILS

@@ -670,7 +670,8 @@ form select:focus,
 
 @media (max-width: 480px) {
   .topbar {
-    padding: 10px 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
   .topbar .brand {
@@ -695,4 +696,103 @@ form select:focus,
     font-size: 14px;
     padding: 8px 10px;
   }
+}
+
+/* ===== Contact page: Send Message button and form fields ===== */
+.cta-btn {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 25px;
+  background: var(--gold);
+  color: #102017;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+}
+
+.cta-btn:hover {
+  filter: brightness(1.08);
+}
+
+.cta-btn:active {
+  transform: scale(0.97);
+}
+
+.cta-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+form textarea {
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+form textarea::placeholder {
+  color: var(--muted);
+}
+
+form textarea:focus,
+#contactForm input:focus {
+  border-color: var(--green-light) !important;
+  background: #123122 !important;
+}
+
+/* Pages whose top bar sits directly in the body get side spacing */
+body > .topbar {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Long names or emails in the welcome heading must stay on screen */
+#ownerName {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ===== AI Assistant chat box ===== */
+#chatForm {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+#chatInput {
+  display: block;
+  width: 100% !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 14px;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  background: #0d2419;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  resize: none;
+  outline: none;
+}
+
+#chatInput:focus {
+  border-color: var(--green-light);
+  background: #123122;
+}
+
+#chatInput::placeholder {
+  color: var(--muted);
+}
+
+#chatSend {
+  width: 100% !important;
+  margin: 0 !important;
 }

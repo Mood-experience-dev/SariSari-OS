@@ -1,5 +1,5 @@
-import { formatCurrency } from "./currency.js";
-import { auth, db } from "./firebase.js";
+import { formatCurrency, formatDateTime } from "./currency.js";
+import { auth, db, addDoc } from "./firebase.js";
 
 import {
   onAuthStateChanged
@@ -7,7 +7,6 @@ import {
 
 import {
   collection,
-  addDoc,
   query,
   orderBy,
   onSnapshot,
@@ -198,6 +197,11 @@ function loadDebts(uid) {
       }
 
       paymentButton.addEventListener("click", () => {
+        if (!navigator.onLine) {
+          alert("This action needs an internet connection.");
+          return;
+        }
+
         const payment = prompt(
           "Remaining Balance: " + formatMoney(balance) +
           "\nEnter payment amount:"
@@ -345,7 +349,7 @@ async function loadPaymentHistory(uid) {
 
         const date = document.createElement("p");
         if (payment.createdAt?.toDate) {
-          date.textContent = "📅 " + payment.createdAt.toDate().toLocaleString();
+          date.textContent = "📅 " + formatDateTime(payment.createdAt.toDate());
         } else {
           date.textContent = "📅 Date unavailable";
         }

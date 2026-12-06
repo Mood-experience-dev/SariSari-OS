@@ -10,6 +10,7 @@ import {
 import {
   doc,
   setDoc,
+  getDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
@@ -57,7 +58,7 @@ function getFriendlyAuthMessage(error) {
     error?.code === "auth/network-request-failed" ||
     String(error?.message || "").includes("auth/network-request-failed")
   ) {
-    return "Check your internet connection!";
+    return "No internet connection/Unstable connection";
   }
 
   switch (error?.code) {
@@ -116,6 +117,33 @@ switchBtn.addEventListener("click", () => {
   authMessage.textContent = "";
 });
 
+// After login, go back to the page that sent the user here (for example admin.html)
+function getReturnPage() {
+  const allowed = [
+    "dashboard.html", "products.html", "sales.html", "sales-history.html",
+    "receipt.html", "customers.html", "debts.html", "expenses.html",
+    "reports.html", "upgrade.html", "admin.html"
+  ];
+
+  try {
+    if (document.referrer) {
+      const from = new URL(document.referrer);
+
+      if (from.origin === window.location.origin) {
+        const page = from.pathname.split("/").pop();
+
+        if (allowed.includes(page)) {
+          return page + from.search;
+        }
+      }
+    }
+  } catch (error) {
+    // ignore and use the dashboard
+  }
+
+  return "dashboard.html";
+}
+
 // Register and Login
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -125,13 +153,28 @@ authForm.addEventListener("submit", async (event) => {
   submitBtn.disabled = true;
   submitBtn.textContent = isLogin ? "Please wait..." : "Creating...";
 
+  let destination = getReturnPage();
+
   try {
     if (isLogin) {
-      await signInWithEmailAndPassword(
+      const loginResult = await signInWithEmailAndPassword(
         auth,
         email.value.trim(),
         password.value
       );
+
+      // The app admin goes straight to the Admin page
+      try {
+        const adminDoc = await getDoc(
+          doc(db, "admins", loginResult.user.uid)
+        );
+
+        if (adminDoc.exists()) {
+          destination = "admin.html";
+        }
+      } catch (error) {
+        // not an admin, use the normal page
+      }
     } else {
       const name = fullName.value.trim();
 
@@ -163,7 +206,7 @@ authForm.addEventListener("submit", async (event) => {
       setCurrencyCode(currencySelect.value);
     }
 
-    window.location.href = "dashboard.html";
+    window.location.href = destination;
   } catch (error) {
     console.error(error);
     authMessage.style.color = "#ff6b6b";

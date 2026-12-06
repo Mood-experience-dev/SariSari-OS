@@ -1,6 +1,7 @@
 
-import { auth, db } from "./firebase.js";
-import { CURRENCIES, getCurrencyCode, setCurrencyCode } from "./currency.js";
+import { auth, db, updateDoc } from "./firebase.js";
+import { CURRENCIES, getCurrencyCode, setCurrencyCode, formatDate } from "./currency.js";
+import { watchBilling, isActive } from "./billing.js";
 
 import {
   onAuthStateChanged,
@@ -10,7 +11,6 @@ import {
 import {
   doc,
   getDoc,
-  updateDoc,
   collection,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -101,6 +101,22 @@ onAuthStateChanged(auth, async (user) => {
       user.displayName || user.email || "Store Owner";
 
     watchLowStock(user.uid);
+    showAdminLink(user.uid);
+
+    watchBilling(user.uid, (status) => {
+      const planText = document.getElementById("planText");
+      if (!planText) return;
+
+      if (isActive(status) && status.expiresAt && status.expiresAt.toDate) {
+        planText.textContent =
+          "✅ Premium active until " + formatDate(status.expiresAt.toDate());
+        planText.style.color = "#10b981";
+      } else {
+        planText.textContent =
+          "Free plan. Receipts, Customers and Expenses are locked.";
+        planText.style.color = "#9ca9a1";
+      }
+    });
 
     // Fallback: if displayName is not ready yet, use the saved profile name
     if (!user.displayName) {
@@ -188,4 +204,22 @@ if (saveCurrencyBtn) {
       saveCurrencyBtn.disabled = false;
     }
   });
+}
+
+
+// ADMIN LINK (only the app owner, who has a document in "admins", sees it)
+async function showAdminLink(uid) {
+  const adminLink = document.getElementById("adminLink");
+
+  if (!adminLink) return;
+
+  try {
+    const adminDoc = await getDoc(doc(db, "admins", uid));
+
+    if (adminDoc.exists()) {
+      adminLink.style.display = "block";
+    }
+  } catch (error) {
+    // not an admin, keep the link hidden
+  }
 }

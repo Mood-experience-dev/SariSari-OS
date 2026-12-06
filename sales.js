@@ -10,8 +10,28 @@ import {
   doc,
   onSnapshot,
   serverTimestamp,
-  runTransaction
+  runTransaction,
+  getDoc,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+// Offline sale: read from the phone's saved copy, save everything as one batch
+// that is sent to the server when internet returns.
+async function runSaleOffline(saleLogic) {
+  const batch = writeBatch(db);
+
+  const offlineTransaction = {
+    get: (ref) => getDoc(ref),
+    update: (ref, data) => batch.update(ref, data),
+    set: (ref, data) => batch.set(ref, data)
+  };
+
+  await saleLogic(offlineTransaction);
+
+  batch.commit().catch((error) => {
+    console.error("Offline sale could not sync:", error);
+  });
+}
 
 // HTML ELEMENTS
 const saleProduct = document.getElementById("saleProduct");
@@ -418,7 +438,7 @@ checkoutForm.addEventListener("submit", async (event) => {
   showMessage(checkoutMessage, "Processing sale...");
 
   try {
-    await runTransaction(db, async (transaction) => {
+    const saleLogic = async (transaction) => {
       const productRefs = saleItems.map(item =>
         doc(
           db,
@@ -538,7 +558,15 @@ checkoutForm.addEventListener("submit", async (event) => {
       }
 
       transaction.set(salesRef, saleData);
-    });
+    };
+
+    const savedOffline = !navigator.onLine;
+
+    if (savedOffline) {
+      await runSaleOffline(saleLogic);
+    } else {
+      await runTransaction(db, saleLogic);
+    }
 
     cart = [];
     checkoutForm.reset();
@@ -550,9 +578,11 @@ checkoutForm.addEventListener("submit", async (event) => {
 
     showMessage(
       checkoutMessage,
-      isCredit
-        ? "Credit sale saved! Debt recorded for " + customer.name + "."
-        : "Sale completed successfully! Inventory updated.",
+      savedOffline
+        ? "Sale saved on this device. It will sync when internet returns."
+        : isCredit
+          ? "Credit sale saved! Debt recorded for " + customer.name + "."
+          : "Sale completed successfully! Inventory updated.",
       "#10b981"
     );
 

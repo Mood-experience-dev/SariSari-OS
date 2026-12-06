@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>AI Assistant | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+
+    <a href="dashboard.html" class="brand">
+      🏪 SariSari <span class="gold">OS</span>
+    </a>
+
+    <a href="dashboard.html"
+       class="primary-btn"
+       style="text-decoration:none;">
+      ← Dashboard
+    </a>
+
+  </header>
+
+  <main class="products-main">
+
+    <h1 class="products-title">
+      🤖 AI <span>Assistant</span>
+    </h1>
+
+    <p style="color:var(--muted);">
+      Ask about your business, sales, stock, debts or how to grow your shop.
+    </p>
+
+    <div id="chatBox"
+         style="min-height:260px;max-height:55vh;overflow-y:auto;margin:16px 0;
+                display:flex;flex-direction:column;gap:10px;"></div>
+
+    <div id="chatChips"
+         style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
+
+    <form id="chatForm">
+
+      <textarea
+        id="chatInput"
+        rows="3"
+        maxlength="500"
+        placeholder="Type your question..."></textarea>
+
+      <button type="submit" id="chatSend" class="primary-btn">
+        Send
+      </button>
+
+    </form>
+
+    <p id="chatStatus" style="margin-top:10px;font-size:13px;color:var(--muted);"></p>
+
+  </main>
+
+  <script type="module" src="ai.js"></script>
+
+</body>
+</html>

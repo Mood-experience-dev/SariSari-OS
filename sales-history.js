@@ -1,4 +1,4 @@
-import { formatCurrency } from "./currency.js";
+import { formatCurrency, formatDateTime } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -105,7 +105,7 @@ function loadSalesHistory(uid) {
 
         if (sale.createdAt?.toDate) {
           date.textContent =
-            sale.createdAt.toDate().toLocaleString("en-NG");
+            formatDateTime(sale.createdAt.toDate());
         } else {
           date.textContent = "Date unavailable";
         }
@@ -254,6 +254,11 @@ receiptButton.addEventListener("click", () => {
 // VOID / REFUND A SALE
 async function voidSale(sale) {
   if (!currentUser) return;
+
+  if (!navigator.onLine) {
+    alert("This action needs an internet connection.");
+    return;
+  }
 
   const reason = prompt("Reason for voiding this sale:");
 
