@@ -544,6 +544,18 @@ if (language !== "en") {
   T("Questions left today: {0}", "Tambayoyin da suka rage yau: {0}", "Questions restantes aujourd'hui : {0}");
   Heading("🤖 AI Assistant", "🤖 Mataimakin <span>AI</span>", "🤖 Assistant <span>IA</span>");
 
+  T("The assistant is busy. Try again in a minute.", "Mataimakin yana aiki da yawa. Ku sake gwadawa nan da minti ɗaya.", "L'assistant est occupé. Réessayez dans une minute.");
+
+  // ---------- About page ----------
+  T("Smart Tools for Your Shop", "Kayan Aiki Masu Wayo Don Shagonku", "Des outils intelligents pour votre boutique");
+  T("Get low-stock alerts, record credit sales that go straight into debts, void a wrong sale and bring the stock back, and see profit and expense reports.", "Ku sami gargaɗin kaya da ke ƙarewa, ku rubuta sayarwar bashi da ke shiga Bashi kai tsaye, ku soke sayarwa mara kyau don kaya su dawo, kuma ku ga rahoton riba da kashe-kashe.", "Recevez des alertes de stock faible, enregistrez des ventes à crédit qui vont directement dans les dettes, annulez une vente erronée pour remettre le stock, et consultez les rapports de bénéfices et de dépenses.");
+  T("AI Business Assistant", "Mataimakin AI na Kasuwanci", "Assistant IA pour votre activité");
+  T("Premium shop owners can ask the built-in AI Assistant business questions and get advice based on their own shop numbers. AI answers are suggestions, so please check important figures.", "Masu shago na Premium za su iya yi wa Mataimakin AI da ke cikin app tambayoyin kasuwanci, su sami shawara bisa lambobin shagonsu. Amsoshin AI shawara ne kawai, don haka ku duba muhimman lambobi.", "Les commerçants Premium peuvent poser des questions à l'assistant IA intégré et recevoir des conseils basés sur les chiffres de leur boutique. Les réponses de l'IA sont des suggestions : vérifiez toujours les chiffres importants.");
+  T("Free and Premium", "Kyauta da Premium", "Gratuit et Premium");
+  T("Start free with sales, stock, debts and reports. Premium adds receipts, customer records, expense tracking and the AI Assistant.", "Ku fara kyauta da sayarwa, kaya, bashi da rahoto. Premium yana ƙara rasit, rijistar abokan ciniki, kashe-kashe da Mataimakin AI.", "Commencez gratuitement avec les ventes, le stock, les dettes et les rapports. Premium ajoute les reçus, les fiches clients, le suivi des dépenses et l'assistant IA.");
+  T("Works Where You Are", "Yana Aiki A Duk Inda Kuke", "Fonctionne où que vous soyez");
+  T("Use SariSari OS in English, Hausa, French or Filipino, and choose the currency your shop uses. The app keeps working when the internet drops and syncs when it returns.", "Ku yi amfani da SariSari OS da Turanci, Hausa, Faransanci ko Filipino, kuma ku zaɓi kuɗin da shagonku ke amfani da shi. App ɗin yana ci gaba da aiki idan intanet ya ɓace, kuma yana aikawa bayanai idan ya dawo.", "Utilisez SariSari OS en anglais, haoussa, français ou filipino, et choisissez la devise de votre boutique. L'application continue de fonctionner quand internet coupe et se synchronise au retour de la connexion.");
+
   // ---------- Offline ----------
   T("📴 Offline mode - changes will sync when internet returns.", "📴 Babu intanet - za a aika canje-canjen idan intanet ya dawo.", "📴 Mode hors ligne - les modifications seront synchronisées au retour d'internet.");
   T("This action needs an internet connection.", "Wannan aikin yana buƙatar intanet.", "Cette action nécessite une connexion internet.");
