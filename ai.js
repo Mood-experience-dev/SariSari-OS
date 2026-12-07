@@ -10,7 +10,7 @@ import {
 // =====================================================
 // EDIT THIS: the address of your deployed askAssistant function
 // =====================================================
-const AI_ENDPOINT = "https://sarisari-ai.netlify.app/.netlify/functions/askAssistant";
+const AI_ENDPOINT = "https://REGION-PROJECT_ID.cloudfunctions.net/askAssistant";
 
 const chatBox = document.getElementById("chatBox");
 const chatChips = document.getElementById("chatChips");
@@ -44,6 +44,19 @@ function addBubble(text, who) {
   chatBox.scrollTop = chatBox.scrollHeight;
 
   return bubble;
+}
+
+// Short technical note under the error, to help find the problem
+function showError(message, detail) {
+  chatStatus.style.color = "#ff6b6b";
+  chatStatus.textContent = message;
+
+  if (detail) {
+    const small = document.createElement("small");
+    small.style.cssText = "display:block;margin-top:4px;color:var(--muted);";
+    small.textContent = "(" + detail + ")";
+    chatStatus.appendChild(small);
+  }
 }
 
 function renderChips() {
@@ -114,14 +127,17 @@ async function sendQuestion() {
       waiting.remove();
       history.pop();
 
-      chatStatus.style.color = "#ff6b6b";
-
       if (data.error === "premium_required") {
-        chatStatus.textContent = "Premium plan is required.";
+        showError("Premium plan is required.");
       } else if (data.error === "daily_limit") {
-        chatStatus.textContent = "Daily limit reached. Try again tomorrow.";
+        showError("Daily limit reached. Try again tomorrow.");
+      } else if (data.error === "ai_busy") {
+        showError("The assistant is busy. Try again in a minute.");
       } else {
-        chatStatus.textContent = "The assistant is not available right now.";
+        showError(
+          "The assistant is not available right now.",
+          "server " + response.status + (data.error ? ": " + data.error : "")
+        );
       }
 
       return;
@@ -138,8 +154,12 @@ async function sendQuestion() {
     waiting.remove();
     history.pop();
 
-    chatStatus.style.color = "#ff6b6b";
-    chatStatus.textContent = "The assistant is not available right now.";
+    showError(
+      "The assistant is not available right now.",
+      AI_ENDPOINT.includes("REGION-PROJECT_ID")
+        ? "AI_ENDPOINT is not set in ai.js"
+        : "cannot reach the server (check the address or CORS)"
+    );
   } finally {
     busy = false;
     chatSend.disabled = false;
