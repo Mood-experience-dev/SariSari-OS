@@ -796,3 +796,10 @@ body > .topbar {
   width: 100% !important;
   margin: 0 !important;
 }
+
+@media (max-width: 480px) {
+  .topbar > a.primary-btn {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
