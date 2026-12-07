@@ -10,7 +10,7 @@ import {
 // =====================================================
 // EDIT THIS: the address of your deployed askAssistant function
 // =====================================================
-const AI_ENDPOINT = "https://REGION-PROJECT_ID.cloudfunctions.net/askAssistant";
+const AI_ENDPOINT = "https://sarisari-ai.netlify.app/.netlify/functions/askAssistant";
 
 const chatBox = document.getElementById("chatBox");
 const chatChips = document.getElementById("chatChips");
