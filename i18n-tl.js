@@ -461,7 +461,16 @@ export const TL = {
   "Premium plan is required.": "Kailangan ang Premium plan.",
   "Daily limit reached. Try again tomorrow.": "Naabot na ang limit ngayong araw. Subukan bukas.",
   "The assistant is not available right now.": "Hindi available ang assistant ngayon.",
-  "Questions left today: {0}": "Natitirang tanong ngayong araw: {0}"
+  "Questions left today: {0}": "Natitirang tanong ngayong araw: {0}",
+  "The assistant is busy. Try again in a minute.": "Abala ang assistant. Subukan ulit sa isang minuto.",
+  "Smart Tools for Your Shop": "Mga Matatalinong Tool para sa Tindahan Mo",
+  "Get low-stock alerts, record credit sales that go straight into debts, void a wrong sale and bring the stock back, and see profit and expense reports.": "Makakuha ng alerto sa paubos na stock, magtala ng benta sa utang na diretso sa Utang, i-void ang maling benta para bumalik ang stock, at tingnan ang ulat ng kita at gastos.",
+  "AI Business Assistant": "AI Business Assistant",
+  "Premium shop owners can ask the built-in AI Assistant business questions and get advice based on their own shop numbers. AI answers are suggestions, so please check important figures.": "Ang mga Premium na may-ari ng tindahan ay puwedeng magtanong sa built-in na AI Assistant at makakuha ng payo base sa numero ng sarili nilang tindahan. Mungkahi lang ang sagot ng AI, kaya i-check ang mahahalagang numero.",
+  "Free and Premium": "Libre at Premium",
+  "Start free with sales, stock, debts and reports. Premium adds receipts, customer records, expense tracking and the AI Assistant.": "Magsimula nang libre sa benta, stock, utang at reports. Dagdag ng Premium ang resibo, listahan ng customer, gastos at AI Assistant.",
+  "Works Where You Are": "Gumagana Saan Ka Man Naroon",
+  "Use SariSari OS in English, Hausa, French or Filipino, and choose the currency your shop uses. The app keeps working when the internet drops and syncs when it returns.": "Gamitin ang SariSari OS sa English, Hausa, French o Filipino, at piliin ang currency ng tindahan mo. Tuloy-tuloy ang app kahit mawala ang internet at nagsi-sync ito kapag bumalik."
 };
 
 export const TL_HEADINGS = {
