@@ -13,13 +13,13 @@ import {
 // EDIT THESE (your prices, payment details and contact)
 // =====================================================
 export const PLANS = {
-  monthly: { days: 30, price: "₦2,000 / month" },
+  monthly: { days: 30, price: "₦3,000 / month" },
   yearly: { days: 365, price: "₦20,000 / year" }
 };
 
 // Payment links from Paystack / Flutterwave / Stripe / PayMongo (leave "" if none)
 export const PAYMENT_LINKS = {
-  monthly: "",
+  monthly: "https://paystack.shop/pay/mbcii-fe91",
   yearly: ""
 };
 
