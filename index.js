@@ -2,9 +2,10 @@
 // Runs as an HTTP function (Cloud Run functions / Firebase). Entry point: askAssistant
 //
 // Settings (environment variables):
-//   ANTHROPIC_API_KEY  (required, keep it as a secret, never put it in the app)
-//   AI_MODEL           (optional, default claude-haiku-5-5)
-//   DAILY_LIMIT        (optional, default 100 questions per shop per day)
+//   GEMINI_API_KEY     (required, keep it as a secret, never put it in the app)
+//   AI_MODEL           (optional, default gemini-flash-latest, the name shown in Google AI Studio)
+//   DAILY_LIMIT        (optional, default 100 questions per shop per day;
+//                       on the free Gemini tier use a small number such as 20)
 //   ALLOWED_ORIGIN     (optional, e.g. https://yourname.github.io)
 
 const functions = require("@google-cloud/functions-framework");
@@ -13,7 +14,7 @@ const admin = require("firebase-admin");
 admin.initializeApp();
 const db = admin.firestore();
 
-const MODEL = process.env.AI_MODEL || "claude-haiku-5-5";
+const MODEL = process.env.AI_MODEL || "gemini-flash-latest";
 const DAILY_LIMIT = Number(process.env.DAILY_LIMIT || 100);
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "*";
 const LOW_STOCK_LEVEL = 5;
@@ -202,6 +203,22 @@ async function useQuestion(uid) {
   });
 }
 
+// Give the question back when the AI could not answer
+async function refundQuestion(uid) {
+  const ref = db.collection("aiUsage").doc(`${uid}_${today()}`);
+
+  try {
+    await db.runTransaction(async (transaction) => {
+      const snapshot = await transaction.get(ref);
+      const used = snapshot.exists ? Number(snapshot.data().count) || 0 : 0;
+
+      if (used > 0) transaction.update(ref, { count: used - 1 });
+    });
+  } catch (error) {
+    console.error("Refund failed:", error);
+  }
+}
+
 // ---------------------------------------------------------
 // Request handler
 // ---------------------------------------------------------
@@ -299,33 +316,47 @@ functions.http("askAssistant", async (req, res) => {
       "SHOP DATA (JSON):\n" +
       (summary ? JSON.stringify(summary) : "not available right now");
 
-    // 6. Ask the AI
-    const apiResponse = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": process.env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01"
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 700,
-        system,
-        messages
-      })
-    });
+    // 6. Ask the AI (Google Gemini)
+    const apiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-goog-api-key": process.env.GEMINI_API_KEY
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: messages.map((m) => ({
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.content }]
+          })),
+          generationConfig: { maxOutputTokens: 700, temperature: 0.6 }
+        })
+      }
+    );
 
     if (!apiResponse.ok) {
       console.error("AI error:", apiResponse.status, await apiResponse.text());
-      fail(res, 502, "ai_unavailable", "The assistant is not available right now.");
+      await refundQuestion(uid);
+
+      if (apiResponse.status === 429) {
+        fail(res, 429, "ai_busy", "The assistant is busy. Try again in a minute.");
+      } else {
+        fail(res, 502, "ai_unavailable", "The assistant is not available right now.");
+      }
       return;
     }
 
     const data = await apiResponse.json();
 
-    const reply = (data.content || [])
-      .filter((part) => part.type === "text")
-      .map((part) => part.text)
+    const parts =
+      data.candidates && data.candidates[0] && data.candidates[0].content
+        ? data.candidates[0].content.parts || []
+        : [];
+
+    const reply = parts
+      .map((part) => part.text || "")
       .join("\n")
       .trim();
 
