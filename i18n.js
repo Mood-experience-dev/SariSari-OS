@@ -556,6 +556,12 @@ if (language !== "en") {
   T("Works Where You Are", "Yana Aiki A Duk Inda Kuke", "Fonctionne où que vous soyez");
   T("Use SariSari OS in English, Hausa, French or Filipino, and choose the currency your shop uses. The app keeps working when the internet drops and syncs when it returns.", "Ku yi amfani da SariSari OS da Turanci, Hausa, Faransanci ko Filipino, kuma ku zaɓi kuɗin da shagonku ke amfani da shi. App ɗin yana ci gaba da aiki idan intanet ya ɓace, kuma yana aikawa bayanai idan ya dawo.", "Utilisez SariSari OS en anglais, haoussa, français ou filipino, et choisissez la devise de votre boutique. L'application continue de fonctionner quand internet coupe et se synchronise au retour de la connexion.");
 
+  // ---------- Paystack payment ----------
+  T("Opening payment page...", "Ana buɗe shafin biya...", "Ouverture de la page de paiement...");
+  T("Payment received. Your plan will activate in a moment.", "An karɓi biyan. Za a kunna shirinku nan ba da daɗewa ba.", "Paiement reçu. Votre offre sera activée dans un instant.");
+  T("Premium is now active. Thank you!", "Premium yana aiki yanzu. Mun gode!", "Premium est maintenant actif. Merci !");
+  T("Unable to start payment: {0}", "Ba a iya fara biya ba: {0}", "Impossible de démarrer le paiement : {0}");
+
   // ---------- Offline ----------
   T("📴 Offline mode - changes will sync when internet returns.", "📴 Babu intanet - za a aika canje-canjen idan intanet ya dawo.", "📴 Mode hors ligne - les modifications seront synchronisées au retour d'internet.");
   T("This action needs an internet connection.", "Wannan aikin yana buƙatar intanet.", "Cette action nécessite une connexion internet.");
