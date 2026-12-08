@@ -1,5 +1,6 @@
 // SariSari OS - paid plan (subscription) helper
-// A shop owner pays, then the plan is activated (by you, in admin.html).
+// A shop owner pays through Paystack and the plan is activated automatically
+// (or by you in admin.html when you use the manual way).
 // While the plan is active, Receipts, Customers and Expenses are unlocked.
 
 import { auth, db } from "./firebase.js";
@@ -17,7 +18,18 @@ export const PLANS = {
   yearly: { days: 365, price: "₦33,000 / year" }
 };
 
+// Automatic payment through Paystack (the plan is activated by itself after payment).
+// This is the address of the createCheckout function on Netlify. Leave "" to turn it off.
+// The real prices are set on the server (PRICE_MONTHLY_NGN and PRICE_YEARLY_NGN in Netlify),
+// so keep them equal to the prices above.
+export const CHECKOUT_ENDPOINT =
+  "https://sarisari-ai.netlify.app/.netlify/functions/createCheckout";
+
+// true: also show the old way (bank transfer + payment request approved in admin.html)
+export const MANUAL_PAYMENT = false;
+
 // Payment links from Paystack / Flutterwave / Stripe / PayMongo (leave "" if none)
+// Only used when CHECKOUT_ENDPOINT is empty.
 export const PAYMENT_LINKS = {
   monthly: "https://paystack.shop/pay/mbcii-fe91",
   yearly: "https://paystack.shop/pay/k0vnexlyz1"
