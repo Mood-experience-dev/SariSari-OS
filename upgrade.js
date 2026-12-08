@@ -16,6 +16,8 @@ import {
 import {
   PLANS,
   PAYMENT_LINKS,
+  CHECKOUT_ENDPOINT,
+  MANUAL_PAYMENT,
   PAYMENT_INSTRUCTIONS,
   SUPPORT_WHATSAPP,
   watchBilling,
@@ -61,13 +63,72 @@ planSelect.addEventListener("change", renderPrice);
 payInstructions.textContent = PAYMENT_INSTRUCTIONS;
 renderPrice();
 
-payNowBtn.addEventListener("click", () => {
-  const link = PAYMENT_LINKS[planSelect.value];
+// Automatic payment is on when CHECKOUT_ENDPOINT is set
+const autoPayment = Boolean(CHECKOUT_ENDPOINT);
 
-  if (link) {
-    window.open(link, "_blank", "noopener");
-  } else {
-    showMessage(payMessage, "Use the payment details below to pay.", "#facc15");
+// Coming back from Paystack after paying
+const params = new URLSearchParams(window.location.search);
+const returnedFromPayment = params.has("reference") || params.has("trxref");
+
+if (autoPayment && !MANUAL_PAYMENT) {
+  // the bank transfer / manual request parts are not needed
+  ["manualPayInfo", "requestSection", "requestsListSection"].forEach((id) => {
+    const element = document.getElementById(id);
+    if (element) element.style.display = "none";
+  });
+}
+
+if (returnedFromPayment) {
+  showMessage(payMessage, "Payment received. Your plan will activate in a moment.", "#facc15");
+}
+
+payNowBtn.addEventListener("click", async () => {
+  // Old way: open a fixed payment link, or show the bank details
+  if (!autoPayment) {
+    const link = PAYMENT_LINKS[planSelect.value];
+
+    if (link) {
+      window.open(link, "_blank", "noopener");
+    } else {
+      showMessage(payMessage, "Use the payment details below to pay.", "#facc15");
+    }
+
+    return;
+  }
+
+  if (!navigator.onLine) {
+    showMessage(payMessage, "This action needs an internet connection.", "#ff6b6b");
+    return;
+  }
+
+  if (!auth.currentUser) return;
+
+  payNowBtn.disabled = true;
+  showMessage(payMessage, "Opening payment page...", "#facc15");
+
+  try {
+    const token = await auth.currentUser.getIdToken();
+
+    const response = await fetch(CHECKOUT_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ plan: planSelect.value })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || !data.url) {
+      throw new Error(data.message || "server " + response.status);
+    }
+
+    window.location.href = data.url;
+  } catch (error) {
+    console.error("Checkout error:", error);
+    showMessage(payMessage, "Unable to start payment: " + error.message, "#ff6b6b");
+    payNowBtn.disabled = false;
   }
 });
 
@@ -98,6 +159,10 @@ function renderStatus(status) {
     active && status.expiresAt && status.expiresAt.toDate
       ? formatDate(status.expiresAt.toDate())
       : "-";
+
+  if (active && returnedFromPayment) {
+    showMessage(payMessage, "Premium is now active. Thank you!", "#10b981");
+  }
 }
 
 function renderWhatsApp(user) {
