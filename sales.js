@@ -1,3 +1,4 @@
+import { checkoutSale } from "./functions-client.js";
 import { formatCurrency } from "./currency.js";
 import { auth, db } from "./firebase.js";
 
