@@ -470,7 +470,11 @@ export const TL = {
   "Free and Premium": "Libre at Premium",
   "Start free with sales, stock, debts and reports. Premium adds receipts, customer records, expense tracking and the AI Assistant.": "Magsimula nang libre sa benta, stock, utang at reports. Dagdag ng Premium ang resibo, listahan ng customer, gastos at AI Assistant.",
   "Works Where You Are": "Gumagana Saan Ka Man Naroon",
-  "Use SariSari OS in English, Hausa, French or Filipino, and choose the currency your shop uses. The app keeps working when the internet drops and syncs when it returns.": "Gamitin ang SariSari OS sa English, Hausa, French o Filipino, at piliin ang currency ng tindahan mo. Tuloy-tuloy ang app kahit mawala ang internet at nagsi-sync ito kapag bumalik."
+  "Use SariSari OS in English, Hausa, French or Filipino, and choose the currency your shop uses. The app keeps working when the internet drops and syncs when it returns.": "Gamitin ang SariSari OS sa English, Hausa, French o Filipino, at piliin ang currency ng tindahan mo. Tuloy-tuloy ang app kahit mawala ang internet at nagsi-sync ito kapag bumalik.",
+  "Opening payment page...": "Binubuksan ang payment page...",
+  "Payment received. Your plan will activate in a moment.": "Natanggap ang bayad. Maa-activate ang plan mo sandali lang.",
+  "Premium is now active. Thank you!": "Aktibo na ang Premium. Salamat!",
+  "Unable to start payment: {0}": "Hindi masimulan ang bayad: {0}"
 };
 
 export const TL_HEADINGS = {
