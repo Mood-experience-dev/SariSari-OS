@@ -113,7 +113,7 @@ onAuthStateChanged(auth, async (user) => {
         planText.style.color = "#10b981";
       } else {
         planText.textContent =
-          "Free plan. Receipts, Customers and Expenses are locked.";
+          "Free plan. Receipts, Customers, Expenses and AI locked.";
         planText.style.color = "#9ca9a1";
       }
     });
