@@ -57,7 +57,6 @@
       <p>🧾 Print and share receipts</p>
       <p>👥 Manage customers</p>
       <p>💸 Record expenses</p>
-      <p>🤖 Chat with AI
 
     </section>
 
@@ -86,16 +85,20 @@
 
       </form>
 
-      <h3 style="margin-top:20px;">How to pay</h3>
+      <div id="manualPayInfo">
 
-      <p id="payInstructions"
-         style="white-space:pre-line;color:var(--muted);"></p>
+        <h3 style="margin-top:20px;">How to pay</h3>
 
-      <div id="payExtra"></div>
+        <p id="payInstructions"
+           style="white-space:pre-line;color:var(--muted);"></p>
+
+        <div id="payExtra"></div>
+
+      </div>
 
     </section>
 
-    <section class="product-form-section">
+    <section class="product-form-section" id="requestSection">
 
       <p>After paying, send your payment details below so we can activate your plan.</p>
 
@@ -122,7 +125,7 @@
 
     </section>
 
-    <section class="products-list-section">
+    <section class="products-list-section" id="requestsListSection">
 
       <h2>📋 My payment requests</h2>
 
