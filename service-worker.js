@@ -1,4 +1,4 @@
-const CACHE_NAME = "sarisari-os-v15";
+const CACHE_NAME = "sarisari-os-v16";
 
 // Firebase libraries (loaded from Google) are kept so the app opens offline
 const FIREBASE_FILES = [
